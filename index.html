@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker OS Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <h2>HACKER OS ACCESS</h2>
+            <div class="login-form">
+                <input type="password" id="password-input" placeholder="Enter access password" />
+                <button onclick="login()">LOGIN</button>
+                <p id="login-error" class="error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main OS Interface -->
+    <div id="os-screen" class="screen hidden">
+        <!-- Desktop -->
+        <div class="desktop">
+            <div class="icons">
+                <div class="icon" onclick="openApp('terminal')">
+                    <div class="icon-img">🖥️</div>
+                    <span>Terminal</span>
+                </div>
+                <div class="icon" onclick="openApp('browser')">
+                    <div class="icon-img">🌐</div>
+                    <span>Browser</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="start-menu" onclick="toggleStartMenu()">
+                🚀 START
+            </div>
+            <div class="open-apps" id="open-apps"></div>
+            <div class="system-tray">
+                <span id="time"></span>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="start-menu-panel hidden">
+            <div class="menu-item" onclick="openApp('terminal')">
+                <span>🖥️ Terminal</span>
+            </div>
+            <div class="menu-item" onclick="openApp('browser')">
+                <span>🌐 Web Browser</span>
+            </div>
+            <div class="menu-item" onclick="logout()">
+                <span>🔒 Logout</span>
+            </div>
+        </div>
+
+        <!-- App Windows -->
+        <div id="app-windows"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
